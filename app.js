@@ -83,6 +83,11 @@ const TABLES = { messages: 'dears_messages', tasks: 'dears_tasks', memos: 'dears
 
 /* ─────────────────────────── 상태 ─────────────────────────── */
 
+const DEFAULT_DB = {
+  url: 'https://zzdaajqdklcfbvedqatn.supabase.co',
+  key: 'sb_publishable_jDgAU1TZSj752nsDYsyfFA_ZYbnfG0u',
+};
+
 const state = {
   tab: 'map',
   room: '대회의실',
@@ -92,7 +97,7 @@ const state = {
   messages: [],
   tasks: [],
   memos: [],
-  db: { url: '', key: '' },
+  db: { url: DEFAULT_DB.url, key: DEFAULT_DB.key },
   live: false,
 };
 
@@ -1202,6 +1207,9 @@ function SCHEMA_SQL() {
     'create policy dears_all_tasks on public.dears_tasks for all to anon using (true) with check (true);',
     'drop policy if exists dears_all_memos on public.dears_memos;',
     'create policy dears_all_memos on public.dears_memos for all to anon using (true) with check (true);',
+    '',
+    'grant usage on schema public to anon, authenticated;',
+    'grant select, insert, update, delete on public.dears_messages, public.dears_tasks, public.dears_memos to anon, authenticated;',
     '',
     'do $$ begin',
     '  alter publication supabase_realtime add table public.dears_messages;',
