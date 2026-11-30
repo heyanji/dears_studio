@@ -21,9 +21,9 @@ const CATS = {
     name: '뇽일',
     coat: '크림냥',
     coatDetail: '크림 화이트 장모',
-    role: '스케줄',
-    room: '지휘실',
-    note: '촬영 일정과 납기, 미팅 시간을 관리. 데스크에서 캘린더를 붙잡고 있음.',
+    role: '부업',
+    room: '라운지',
+    note: '부업 쪽 아이디어와 수익 정리. 라운지 소파에서 노트북 작업.',
     colors: { body: '#F6E8CE', stripe: '#E3CFAC', muzzle: '#FFFCF4', inner: '#F0C7B4', eye: '#4A3419' },
   },
   '뇽이': {
@@ -39,9 +39,9 @@ const CATS = {
     name: '뇽삼',
     coat: '회색냥',
     coatDetail: '러시안 블루',
-    role: '부업',
-    room: '라운지',
-    note: '부업 쪽 아이디어와 수익 정리. 라운지 소파에서 노트북 작업.',
+    role: '스케줄',
+    room: '지휘실',
+    note: '촬영 일정과 납기, 미팅 시간을 관리. 데스크에서 캘린더를 붙잡고 있음.',
     colors: { body: '#9DA9B8', stripe: '#8492A3', muzzle: '#EDF1F6', inner: '#D7AEB2', eye: '#6E9B78' },
   },
 };
@@ -58,12 +58,12 @@ const ROOMS = {
   '지휘실': {
     emoji: '🎬',
     desc: '촬영 진행과 하루 업무를 지휘하는 방',
-    members: ['져니', '뇽일'],
+    members: ['져니', '뇽삼'],
   },
   '라운지': {
     emoji: '☕',
     desc: '아이디어와 잡담, 부업 이야기',
-    members: ['뇽삼'],
+    members: ['뇽일'],
   },
 };
 const ROOM_NAMES = Object.keys(ROOMS);
