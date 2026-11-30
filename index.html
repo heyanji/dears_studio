@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f7f1e8" />
+<title>디어스컴퍼니 비서실</title>
+<meta name="description" content="안지 대표님 전용 — 디어스컴퍼니 비서실" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%91%3C/text%3E%3C/svg%3E" />
+<link rel="apple-touch-icon" href="assets/icon-180.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="디어스컴퍼니 비서실" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta property="og:title" content="디어스컴퍼니 비서실" />
+<meta property="og:description" content="안지 대표님 전용 — 비서 4명이 있는 스튜디오 오피스" />
+<meta property="og:image" content="assets/studio-map.jpg" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app">
+
+  <header class="app-header">
+    <div class="brand">
+      <div class="crown" aria-hidden="true">👑</div>
+      <div class="brand-text">
+        <h1>디어스컴퍼니 비서실</h1>
+        <p class="owner"><span class="live-dot"></span>안지 대표님 전용</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" id="dbPill" class="status-pill local" title="DB 설정 열기">
+        <span class="pill-dot"></span><span id="dbPillText">로컬 모드</span>
+      </button>
+      <button type="button" id="openSettings" class="icon-btn" aria-label="DB 설정">⚙️</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="비서실 메뉴">
+    <button class="tab is-active" role="tab" data-tab="map" aria-selected="true">🗺️ 오피스 맵</button>
+    <button class="tab" role="tab" data-tab="chat" aria-selected="false">💬 회의실</button>
+    <button class="tab" role="tab" data-tab="tasks" aria-selected="false">📋 작업실</button>
+    <button class="tab" role="tab" data-tab="staff" aria-selected="false">📊 비서현황</button>
+    <button class="tab" role="tab" data-tab="memo" aria-selected="false">📝 메모</button>
+  </nav>
+
+  <main id="main">
+
+    <!-- ───────────── 오피스 맵 ───────────── -->
+    <section class="panel is-active" id="panel-map" role="tabpanel">
+      <div class="hello-card">
+        <div class="hello-badge">🍯 디어스컴퍼니 비서실 분부</div>
+        <h2>대표님, 비서 4명이 대기 중이에요</h2>
+        <p>방을 눌러 들어가 보세요. 방마다 비서들이 일하고 있어요.</p>
+        <div class="hello-chips" id="mapChips"></div>
+      </div>
+
+      <div class="map-frame">
+        <img src="assets/studio-map.jpg" alt="디어스컴퍼니 스튜디오 오피스 맵" class="map-img" width="1200" height="960" />
+        <div class="map-overlay" aria-hidden="false">
+          <button type="button" class="room-badge" data-room="지휘실" style="left:50%;top:30.5%">🎬 지휘실</button>
+          <button type="button" class="room-badge" data-room="대회의실" style="left:20%;top:36%">🎤 대회의실</button>
+          <button type="button" class="room-badge" data-room="라운지" style="left:36%;top:78%">☕ 라운지</button>
+
+          <button type="button" class="cat-pin" data-cat="져니" style="left:57.5%;top:18.5%" aria-label="져니, 지휘실">
+            <span class="pin-ring"></span><span class="pin-avatar" data-avatar="져니"></span><span class="pin-label">져니</span>
+          </button>
+          <button type="button" class="cat-pin" data-cat="뇽일" style="left:45%;top:41%" aria-label="뇽일, 지휘실">
+            <span class="pin-ring"></span><span class="pin-avatar" data-avatar="뇽일"></span><span class="pin-label">뇽일</span>
+          </button>
+          <button type="button" class="cat-pin" data-cat="뇽이" style="left:61%;top:46%" aria-label="뇽이, 대회의실">
+            <span class="pin-ring"></span><span class="pin-avatar" data-avatar="뇽이"></span><span class="pin-label">뇽이</span>
+          </button>
+          <button type="button" class="cat-pin" data-cat="뇽삼" style="left:81%;top:47%" aria-label="뇽삼, 라운지">
+            <span class="pin-ring"></span><span class="pin-avatar" data-avatar="뇽삼"></span><span class="pin-label">뇽삼</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h3>비서 멤버</h3>
+        <span class="section-sub">카드를 누르면 해당 방으로 이동해요</span>
+      </div>
+      <div class="member-grid" id="memberGrid"></div>
+    </section>
+
+    <!-- ───────────── 회의실 ───────────── -->
+    <section class="panel" id="panel-chat" role="tabpanel" hidden>
+      <div class="room-tabs" id="roomTabs"></div>
+
+      <div class="room-head">
+        <div>
+          <h2 id="roomTitle">대회의실</h2>
+          <p id="roomDesc">거래처·일정 이야기를 나누는 방</p>
+        </div>
+        <div class="room-people" id="roomPeople"></div>
+      </div>
+
+      <div class="mention-row">
+        <span class="mention-label">빠른 호출</span>
+        <div class="chip-row" id="mentionChips"></div>
+      </div>
+
+      <div class="message-list" id="messageList" aria-live="polite"></div>
+
+      <div class="composer">
+        <div class="sender-row">
+          <span class="sender-label">보내는 사람</span>
+          <div class="chip-row" id="senderChips"></div>
+        </div>
+        <div class="composer-box">
+          <textarea id="messageInput" rows="1" placeholder="메시지를 입력하세요 (Enter 전송 · Shift+Enter 줄바꿈)"></textarea>
+          <button type="button" id="sendBtn" class="send-btn" aria-label="전송">➤</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── 작업실 ───────────── -->
+    <section class="panel" id="panel-tasks" role="tabpanel" hidden>
+      <div class="panel-head">
+        <h2>작업실</h2>
+        <p>촬영·보정·정산 일거리를 비서별로 나눠 관리해요.</p>
+      </div>
+
+      <div class="filter-block">
+        <div class="chip-row" id="catFilters"></div>
+        <div class="chip-row" id="statusFilters"></div>
+      </div>
+
+      <div class="task-list" id="taskList"></div>
+
+      <form class="add-card" id="taskForm">
+        <h3>일거리 추가</h3>
+        <input type="text" id="taskTitle" maxlength="120" placeholder="예: 12월 시즌 화보 견적서 발송" required />
+        <div class="add-row">
+          <label class="mini-field">
+            <span>담당</span>
+            <select id="taskCat"></select>
+          </label>
+          <label class="mini-field">
+            <span>상태</span>
+            <select id="taskStatus">
+              <option>대기</option><option>진행중</option><option>완료</option>
+            </select>
+          </label>
+          <label class="mini-field">
+            <span>마감</span>
+            <input type="date" id="taskDue" />
+          </label>
+        </div>
+        <button type="submit" class="primary-btn">+ 추가하기</button>
+      </form>
+    </section>
+
+    <!-- ───────────── 비서현황 ───────────── -->
+    <section class="panel" id="panel-staff" role="tabpanel" hidden>
+      <div class="panel-head">
+        <h2>비서현황</h2>
+        <p>누가 무슨 일을 맡고 있는지 한눈에 확인하세요.</p>
+      </div>
+      <div class="stat-row" id="statRow"></div>
+      <div class="staff-list" id="staffList"></div>
+    </section>
+
+    <!-- ───────────── 메모 ───────────── -->
+    <section class="panel" id="panel-memo" role="tabpanel" hidden>
+      <div class="panel-head">
+        <h2>메모</h2>
+        <p>촬영 메모, 정산 메모, 아이디어를 빠르게 적어두세요.</p>
+      </div>
+      <form class="memo-form" id="memoForm">
+        <textarea id="memoInput" rows="2" placeholder="예: 3번 스튜디오 배경지 교체 필요 / 12월 정산 5일 마감"></textarea>
+        <button type="submit" class="primary-btn">메모 저장</button>
+      </form>
+      <div class="memo-list" id="memoList"></div>
+    </section>
+
+  </main>
+
+  <footer class="foot">디어스컴퍼니 비서실 · 안지 대표님 전용</footer>
+</div>
+
+<!-- ───────────── DB 설정 모달 ───────────── -->
+<div class="modal" id="settingsModal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-head">
+      <h2 id="settingsTitle">⚙️ DB 설정</h2>
+      <button type="button" class="icon-btn" data-close aria-label="닫기">✕</button>
+    </div>
+    <p class="modal-desc">
+      Supabase URL과 anon key를 넣으면 비서실이 기기 간 실시간으로 연결돼요.
+      비워두면 이 브라우저에만 저장되는 <b>로컬 모드</b>로 동작합니다.
+      <br /><span style="color:#9c8873">연결하기 전에 이 브라우저에 쌓인 메모·일거리는 DB로 자동 이전되지 않아요.</span>
+    </p>
+
+    <label class="field">
+      <span>Supabase Project URL</span>
+      <input type="url" id="supabaseUrl" placeholder="https://xxxxx.supabase.co" autocomplete="off" />
+    </label>
+    <label class="field">
+      <span>anon public key</span>
+      <input type="text" id="supabaseKey" placeholder="eyJhbGciOi..." autocomplete="off" />
+    </label>
+
+    <div class="modal-actions">
+      <button type="button" class="primary-btn" id="saveDb">저장 &amp; 연결 테스트</button>
+      <button type="button" class="ghost-btn" id="clearDb">연결 해제</button>
+    </div>
+    <p class="db-result" id="dbResult" role="status"></p>
+
+    <details class="schema">
+      <summary>Supabase 테이블 만들기 (SQL 복사)</summary>
+      <pre id="schemaSql"></pre>
+      <button type="button" class="ghost-btn small" id="copySql">SQL 복사</button>
+    </details>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
